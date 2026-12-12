@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: cheme-nonlinear-solvers
+Version: 1.0.0
+Summary: Undergraduate Chemical Engineering nonlinear equation solvers and thermodynamic models
+Requires-Python: >=3.10
+Requires-Dist: numpy>=2.0.0
