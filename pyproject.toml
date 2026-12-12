@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cheme-nonlinear-solvers"
+version = "1.0.0"
+description = "Undergraduate Chemical Engineering nonlinear equation solvers and thermodynamic models"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["Python*"]
