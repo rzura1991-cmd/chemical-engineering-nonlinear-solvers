@@ -1,75 +1,93 @@
-Undergraduate Chemical Engineering Project: Nonlinear Solvers & Thermodynamic Models
+# Project Setup & Git Upload Guide
 
-A collection of Python scripts, numerical root-finding algorithms, and Jupyter Notebooks developed for solving nonlinear equations in chemical engineering—covering real gas compressibility, enthalpy/entropy departures, and multicomponent vapor-liquid equilibrium (VLE).
+This guide documents how to set up the local environment, run Scilab inside Jupyter Notebook/JupyterLab, and upload changes to GitHub for this repository (`F:\version25`).
 
-Project Overview
+---
 
-This repository organizes the computational routines developed for my undergraduate graduation project in Chemical Engineering. Rather than relying on black-box solver libraries, the root-finding algorithms and thermodynamic property models are implemented directly using numpy.
+## 1. Local Environment Setup (Windows PowerShell)
 
-Key Modules & Capabilities
+1. Open PowerShell in the project directory:
+   ```powershell
+   cd F:\version25
+   ```
+2. Activate the Python virtual environment:
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+   *(Your prompt should now begin with `(.venv)`.)*
 
-• Numerical Methods (Python/Metodos_numericos/):
-	• Root-Finding Algorithms: Custom implementations of Newton-Raphson (rootNewton_cubic2.py), Secant (rootSecantePlus2Ap2.py), Regula Falsi (rootRegulaFA2p2.py, rootRegulaFA2p3.py), and bracketing methods (rootBracket_3p3.py).
-	• Numerical Integration: Romberg integration (RomberT.py) for thermodynamic property calculations.
-• Thermodynamics & Phase Equilibrium (Python/opuIII/):
-	• Bubble & Dew Point Solvers: Algorithms for calculating bubble pressure (BurbP.py), bubble temperature (BurbT.py), dew pressure (RoP.py), and dew temperature (RoT.py) for multicomponent mixtures.
-	• Flash Distillation: Isothermal flash vaporization routines (Vaporz_ins.py, Vaporz_ins2.py).
-	• Activity Coefficient & Fugacity Models: Implementations of NRTL (NRTLcomp.py), UNIFAC (UNIFAC2.py, UNIFAC3.py, UNIFAC4.py), Wilson (Wcomp.py), mixture fugacity coefficients (phiCM.py), and vapor pressure equations (fpres_vap.py).
-	• Real Gases & Departure Functions: Compressibility factor calculations (fv2.py) and enthalpy/entropy departure functions (CalcDH_DS.py, Hr_Sr_calc.py).
-• Interactive Notebooks (Python/Cuadernos_Jupyter/):
-	• Step-by-step worked examples demonstrating compressibility factor calculations, multicomponent bubble point estimation, and flash distillation.
-• Validation & Test Suites (Pruebas/):
-	• Test scripts verifying solver convergence and thermodynamic outputs across different operating conditions.
+---
 
-Repository Structure
+## 2. Using Scilab with Jupyter Notebook / JupyterLab
 
-Show Code
-Download diagram SVG
+### Install Jupyter and the Scilab Kernel
+With `(.venv)` active, install the required packages and register the Scilab kernel:
+```powershell
+pip install ipython==8 jupyterlab scilab_kernel
+python -m scilab_kernel install --user
+```
 
-Getting Started
+### Verify the Scilab Connection
+Run the diagnostic check to verify that Jupyter detects your Scilab installation:
+```powershell
+python -m scilab_kernel.check
+```
+- If Scilab is not detected automatically, set the `SCILAB_EXECUTABLE` environment variable to your `WScilex-cli.exe` path (adjust the version folder to match your installation):
+  ```powershell
+  $env:SCILAB_EXECUTABLE="C:\Program Files\scilab-2025.0.0\bin\WScilex-cli.exe"
+  ```
 
+### Launch Jupyter and Run Scilab Code
+1. Start JupyterLab or classic Jupyter Notebook:
+   ```powershell
+   jupyter lab
+   ```
+   *(Or run `jupyter notebook` for the classic interface.)*
+2. Click the **Scilab** icon under **Notebook** (or select **New -> Scilab**).
+3. Test the kernel in a cell (`Shift + Enter` to execute):
+   ```scilab
+   t = linspace(0, 2*%pi, 100);
+   plot(t, sin(t));
+   ```
+4. To execute existing project scripts from your `Scilab/` directory inside a cell:
+   ```scilab
+   exec("Scilab/your_script.sce", -1);
+   ```
 
-Prerequisites
+---
 
-• Python 3.10 or higher
-• Conda (Miniconda or Anaconda) or standard Python venv
+## 3. Uploading Changes to GitHub
 
-Installation
+### One-Time Git Configuration (If Needed)
+Ensure your Git author name and email are configured properly:
+```powershell
+git config --global --replace-all user.name "Raul Zura"
+git config --global user.email "367137504+rzura1991-cmd@users.noreply.github.com"
+```
 
-1. Clone the repository:bash
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd <your-repo-name>
-Use code with caution.
-2. Create and activate a dedicated Conda environment:bash
-conda create -n cheme-project python=3.12 -y
-conda activate cheme-project
-Use code with caution.
-3. Install the required packages:bash
-pip install -r requirements.txt
-Use code with caution.
+### Initial Repository Upload Workflow
+1. Initialize Git and stage your project files (excluding `.venv` via `.gitignore`):
+   ```powershell
+   git init
+   git add .gitignore pyproject.toml requirements.txt setup_paths.py Scilab/ Python/ Pruebas/
+   ```
+2. Verify staged files before committing:
+   ```powershell
+   git status
+   ```
+3. Commit your changes and push to the `main` branch:
+   ```powershell
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/rzura1991-cmd/<your-repo-name>.git
+   git push -u origin main
+   ```
 
-Usage
-
-
-Running Jupyter Notebooks
-
-Launch Jupyter from the root directory of the repository:
-bash
-jupyter notebook
-Use code with caution.
-Navigate to Python/Cuadernos_Jupyter/ and open any .ipynb file.
-
-Importing Custom Modules
-
-Because the source modules are organized across topic subfolders under Python/, import setup_paths at the top of any script or notebook run from outside a module's immediate directory:
-python
-import setup_paths
-from BurbT import yBurbt
-from RoT import xRot
-from Vaporz_ins import vi
-Use code with caution.
-
-Academic Context
-
-• Field: Chemical Engineering — Thermodynamics & Separation Processes (Unit Operations)
-• Note on Figures: Summary plots included in the original thesis manuscript were generated separately using matplotlib from the numerical outputs produced by these routines.
+### Routine Updates (Adding or Editing Files)
+Whenever you create or modify files (such as updating `README.md` or adding new scripts), run:
+```powershell
+git status
+git add .
+git commit -m "Describe your changes"
+git push
+```
